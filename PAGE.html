@@ -1,0 +1,40 @@
+PAGE = """
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{ title }}</title>
+  <style>
+    body{font-family:sans-serif;background:#f1f3f5;display:flex;justify-content:center;padding-top:80px}
+    .card{background:#fff;padding:32px;border-radius:12px;width:320px;box-shadow:0 2px 12px #0002}
+    input,button{width:100%;padding:10px;margin:6px 0;box-sizing:border-box;font-size:15px}
+    button{background:#2563eb;color:#fff;border:0;border-radius:6px;cursor:pointer}
+    .msg{background:#fee2e2;color:#991b1b;padding:8px;border-radius:6px;margin-bottom:8px}
+  </style>
+</head>
+<body>
+  <div class="card">
+    <h2>{{ title }}</h2>
+    {% for m in get_flashed_messages() %}<div class="msg">{{ m }}</div>{% endfor %}
+ 
+    {% if page == "dashboard" %}
+      <p>Bem-vindo, <b>{{ email }}</b>!</p>
+      <form method="post" action="{{ url_for('logout') }}"><button>Sair</button></form>
+    {% else %}
+      <form method="post">
+        <input type="email" name="email" placeholder="E-mail" required>
+        <input type="password" name="password" placeholder="Senha" minlength="8" required>
+        <button>{{ title }}</button>
+      </form>
+      {% if page == "login" %}
+        <p><a href="{{ url_for('register') }}">Criar conta</a></p>
+      {% else %}
+        <p><a href="{{ url_for('login') }}">Ja tenho conta</a></p>
+      {% endif %}
+    {% endif %}
+  </div>
+</body>
+</html>
+"""
+

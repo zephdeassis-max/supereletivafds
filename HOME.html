@@ -1,0 +1,59 @@
+HOME = """
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Meu Site</title>
+  <style>
+    body{margin:0;font-family:sans-serif}
+    header{display:flex;
+        justify-content:space-between;
+        align-items:center;
+        padding:16px 32px;
+        box-shadow:0 2px 8px #0001}
+    header form{display:flex;align-items:center;gap:12px;margin:0}
+    .hero{text-align:center;
+        padding:100px 20px;
+        background:#ff981b;
+        color:#fff}
+    .cards{display:grid;
+        grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+        gap:20px;
+        padding:40px}
+    .cards div{padding:24px;
+        border-radius:12px;
+        box-shadow:0 2px 12px #0002}
+    footer{text-align:center;padding:20px;color:#777}
+    button{background:#ff981b;
+        color:#fff;
+        border:0;
+        border-radius:6px;
+        padding:8px 16px;
+        cursor:pointer}
+  </style>
+</head>
+<body>
+  <header>
+    <b>Todo dia</b>
+    <form method="post" action="{{ url_for('logout') }}">
+      <span>Olá, {{ name }}!</span>
+      <button>Sair</button>
+    </form>
+  </header>
+
+  <section class="hero">
+    <h1>Seu painel de trabalho</h1>
+    <p>Aqui você encontra as ferramentas disponíveis para sua função.</p>
+  </section>
+
+  <section class="cards">
+    <div><i style="margin-top: -20px; font-size: 80px;" class="bi bi-person-fill"></i><h3 style="margin-left: 85px; margin-top: -65px; font-size: 40px">Perfil</h3><p style="margin-left: 85px; font-size: 24px; margin-top: -30px;">Sua central de dados</p></div>
+    <div><i style="font-size: 40px;" class="bi bi-cash-coin"></i><h3>Caixa</h3><p>Produtos</p></div>
+    <div><i style="font-size: 40px;" class="bi bi-info-circle"></i><h3>Status</h3><p>Sistema ativo</p></div>
+  </section>
+
+  <footer>© 2026 Meu Site</footer>
+</body>
+</html>
+"""
